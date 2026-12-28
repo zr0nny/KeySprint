@@ -13,6 +13,16 @@ O KeySprint é uma aplicação web de treinamento de digitação desenvolvida co
 - Acompanhamento de acertos, erros, precisão, tempo e palavras por minuto (PPM).
 - Interface responsiva e interativa.
 
+## Demonstração
+
+### Tela inicial
+
+![Tela inicial do KeySprint](screenshots/tela-inicial.png)
+
+### Tela de treinamento
+
+![Tela de treinamento do KeySprint](screenshots/tela-treinamento.png)
+
 ## Tecnologias utilizadas
 
 - Java 21
