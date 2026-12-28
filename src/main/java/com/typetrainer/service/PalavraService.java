@@ -29,40 +29,37 @@ public class PalavraService {
     }
 
     private final List<String> palavrasFaceis = List.of(
-            "JAVA",
-            "SPRING",
-            "OBJECT",
-            "METHOD",
-            "CLASS",
-            "THREAD",
-            "STRING",
-            "DEVELOPER",
-            "PROGRAMMING",
-            "COMPUTER");
+            "java", "spring", "object", "method", "class",
+            "thread", "string", "developer", "programming", "computer",
+            "codigo", "variavel", "sistema", "teclado", "desenvolvimento",
+            "software", "hardware", "internet", "arquivo", "projeto",
+            "programa", "dados", "memoria", "banco", "servidor",
+            "aplicacao", "usuario", "funcao", "estrutura", "tecnologia");
 
     private final List<String> palavrasMedias = List.of(
-            "POLIMORFISMO",
-            "ENCAPSULAMENTO",
-            "HERANÇA",
-            "ABSTRAÇÃO",
-            "CONCORRÊNCIA",
-            "SYNCHRONIZED",
-            "NAVIGABLEMAP",
-            "BINARYSEARCH",
-            "ZIPOUTPUTSTREAM",
-            "POSIXFILEATTRIBUTES");
+            "polimorfismo", "encapsulamento", "heranca", "abstracao", "concorrencia",
+            "synchronized", "navigablemap", "binarysearch", "zipoutputstream", "posixfileattributes",
+            "interface", "generics", "exception", "collection", "iterator",
+            "hashmap", "hashset", "linkedlist", "treeset", "comparator",
+            "comparable", "stream", "lambda", "optional", "immutable",
+            "mutabilidade", "serializacao", "reflection", "anotacao", "sobrecarga");
 
     private final List<String> palavrasDificeis = List.of(
-            "System.out.println()",
-            "public static void main(String[] args)",
-            "ArrayList<String>",
-            "LocalDate now = LocalDate.now();",
-            "Locale localeDefault = Locale.getDefault();",
-            "for(int i = 1; i <= 10; i++)",
-            "public abstract class Developer {}",
-            "try(DirectoryStream<Path> stream = Files.newDirectoryStream(path))",
-            "Map<String, Integer> estoque = new HashMap<>();",
-            "List<Integer> numeros = List.of(1, 2, 3, 4, 5);");
+            "System.out.println()", "public static void main(String[] args)",
+            "ArrayList<String>", "LocalDate now = LocalDate.now();", "Locale localeDefault = Locale.getDefault();",
+            "for(int i = 1; i <= 10; i++)", "public abstract class Developer {}",
+            "try(DirectoryStream<Path> stream = Files.newDirectoryStream(path))", "Map<String, Integer> estoque = new HashMap<>();",
+            "List<Integer> numeros = List.of(1, 2, 3, 4, 5);", "private final String nome;",
+            "public String getNome() { return nome; }", "if (usuario != null) { executar(); }",
+            "while (contador < 10) { contador++; }", "Set<String> nomes = new HashSet<>();",
+            "Optional<String> resultado = Optional.ofNullable(valor);", "Collections.sort(lista);",
+            "int resultado = Math.max(numero1, numero2);", "String texto = String.format(\"Olá, %s\", nome);",
+            "LocalDateTime.now().plusDays(7);", "Files.readString(Path.of(\"arquivo.txt\"));",
+            "Map<String, List<Integer>> dados = new HashMap<>();", "CompletableFuture.supplyAsync(() -> calcular());",
+            "executorService.shutdown();", "stream.filter(numero -> numero > 10).toList();",
+            "try { executar(); } catch (IOException e) { throw new RuntimeException(e); }", "@Override public String toString() { return nome; }",
+            "public interface Repositorio<T> { void salvar(T objeto); }", "Predicate<String> filtro = palavra -> palavra.length() > 5;",
+            "return Objects.requireNonNull(valor, \"O valor não pode ser nulo\");");
 
     private RodadaResponseDTO converterParaDTO(Rodada rodada) {
         boolean finalizada = rodada.isFinalizada();
