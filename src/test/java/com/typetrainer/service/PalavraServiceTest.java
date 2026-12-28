@@ -543,16 +543,44 @@ class PalavraServiceTest {
 
             inicio.countDown();
 
-            ValidacaoResponseDTO resultadoPrimeiro = primeira.get();
+            ValidacaoResponseDTO resultadoPrimeiro = null;
+            ValidacaoResponseDTO resultadoSegundo = null;
 
-            assertTrue(resultadoPrimeiro.rodadaFinalizada());
+            ExecutionException erroPrimeiro = null;
+            ExecutionException erroSegundo = null;
 
-            ExecutionException exception = assertThrows(
-                    ExecutionException.class, segunda::get);
+            try {
+                resultadoPrimeiro = primeira.get();
+            } catch (ExecutionException e) {
+                erroPrimeiro = e;
+            }
+
+            try {
+                resultadoSegundo = segunda.get();
+            } catch (ExecutionException e) {
+                erroSegundo = e;
+            }
+
+            // Exatamente uma tarefa deve concluir com sucesso.
+            assertTrue(
+                    (resultadoPrimeiro != null && erroSegundo != null)
+                            || (erroPrimeiro != null && resultadoSegundo != null)
+            );
+
+            ValidacaoResponseDTO resultado = resultadoPrimeiro != null
+                    ? resultadoPrimeiro
+                    : resultadoSegundo;
+
+            ExecutionException exception = erroPrimeiro != null
+                    ? erroPrimeiro
+                    : erroSegundo;
+
+            assertTrue(resultado.rodadaFinalizada());
 
             assertInstanceOf(ResponseStatusException.class, exception.getCause());
 
-            ResponseStatusException erro = (ResponseStatusException) exception.getCause();
+            ResponseStatusException erro =
+                    (ResponseStatusException) exception.getCause();
 
             assertEquals(HttpStatus.CONFLICT, erro.getStatusCode());
 
