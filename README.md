@@ -24,7 +24,9 @@ O KeySprint é uma aplicação web de treinamento de digitação desenvolvida co
 
 ## Objetivo do projeto
 
-O KeySprint foi desenvolvido como projeto pessoal de aprendizado e portfólio, com o objetivo de aplicar conhecimentos de desenvolvimento backend e frontend, orientação a objetos, criação de APIs REST e testes automatizados.
+O KeySprint nasceu de uma necessidade pessoal: desenvolver minha velocidade e precisão na digitação. Como não encontrei uma ferramenta que atendesse exatamente ao que procurava, decidi criar minha própria aplicação para utilizá-la na prática e evolução contínua da minha digitação.
+
+Além de atender a esse objetivo pessoal, o projeto também faz parte da minha jornada de aprendizado e portfólio, permitindo aplicar conhecimentos de desenvolvimento backend e frontend, orientação a objetos, criação de APIs REST e testes automatizados. 
 
 ---
 
