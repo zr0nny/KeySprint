@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KeySprint | Treinamento de Digitação</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/app.js" defer></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO PRINCIPAL -->
+
+    <header class="cabecalho">
+
+        <a href="/" class="logo">KeySprint.</a>
+
+        <nav class="navegacao">
+            <a href="#inicio">Início</a>
+
+            <button type="button" id="abrir-ajuda">
+                Como jogar?
+            </button>
+        </nav>
+
+    </header>
+
+
+    <main>
+
+        <!-- APRESENTAÇÃO -->
+
+        <section class="apresentacao" id="inicio">
+
+            <p class="subtitulo">
+                TREINE E ACESSE A SUA MELHOR VERSÃO
+            </p>
+
+            <h1>Seu desempenho começa com um clique.</h1>
+
+            <p class="descricao">
+                Desafie sua digitação, familiarize-se com comandos na linguagem de programação Java
+                e evolua a cada rodada.
+            </p>
+
+        </section>
+
+
+        <!-- CONFIGURAÇÃO DO TREINAMENTO -->
+
+        <section class="configuracao" id="treinamento">
+
+            <p class="regra-inicial">
+                NÃO OLHAR PARA O TECLADO ENQUANTO DIGITA!
+            </p>
+
+            <h2>Escolha um nível:</h2>
+
+            <div class="opcoes-dificuldade">
+
+                <button type="button" class="botao-dificuldade selecionado" data-dificuldade="FACIL"
+                    aria-pressed="true">
+                    Fácil
+                </button>
+
+                <button type="button" class="botao-dificuldade" data-dificuldade="MEDIO" aria-pressed="false">
+                    Médio
+                </button>
+
+                <button type="button" class="botao-dificuldade" data-dificuldade="DIFICIL" aria-pressed="false">
+                    Difícil
+                </button>
+
+            </div>
+
+            <button type="button" id="iniciar-treinamento">
+                Começar treinamento
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+
+    <footer class="rodape">
+        <span>Ronny</span>
+        <span>v1.0</span>
+    </footer>
+
+
+    <!-- JANELA DE AJUDA -->
+
+    <dialog id="janela-ajuda" class="janela-ajuda">
+
+        <div class="conteudo-ajuda">
+
+            <button type="button" id="fechar-ajuda" class="fechar-ajuda" aria-label="Fechar janela">
+                &times;
+            </button>
+
+            <h2>Como jogar?</h2>
+
+            <p>
+                O KeySprint possui três níveis de dificuldade.
+                Cada rodada apresenta 10 desafios diferentes.
+            </p>
+
+
+            <!-- NÍVEIS DE DIFICULDADE -->
+
+            <div class="nivel-ajuda">
+
+                <h3>Fácil</h3>
+
+                <p>
+                    Pratique com palavras comuns e termos básicos
+                    de programação.
+                </p>
+
+            </div>
+
+            <div class="nivel-ajuda">
+
+                <h3>Médio</h3>
+
+                <p>
+                    Encare conceitos técnicos e termos mais
+                    complexos da programação.
+                </p>
+
+            </div>
+
+            <div class="nivel-ajuda">
+
+                <h3>Difícil</h3>
+
+                <p>
+                    Digite comandos e estruturas da linguagem Java.
+                </p>
+
+            </div>
+
+
+            <!-- AVALIAÇÃO -->
+
+            <h3>O que será avaliado?</h3>
+
+            <p>
+                Acertos, erros, precisão, tempo total e
+                palavras por minuto (PPM).
+            </p>
+
+
+            <!-- REGRA PRINCIPAL -->
+
+            <div class="regra-principal">
+
+                <h3>A única regra...</h3>
+
+                <p>
+                    Não olhar para o teclado enquanto digita! 😁
+                </p>
+
+            </div>
+
+
+            <!-- DICA DE TECLADO -->
+
+            <div class="dica-teclado">
+
+                <strong>DICA:</strong>
+
+                <p>
+                    Pressione ENTER para passar para o próximo desafio.
+                </p>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- JANELA DE TREINAMENTO -->
+
+    <dialog id="janela-treinamento" class="janela-treinamento">
+
+        <div class="conteudo-treinamento">
+
+
+            <!-- TELA DE TREINAMENTO -->
+
+            <section id="tela-treinamento">
+
+
+                <!-- CABEÇALHO DO TREINAMENTO -->
+
+                <header class="cabecalho-treinamento">
+
+                    <span id="dificuldade-atual">MÉDIO</span>
+
+                </header>
+
+
+                <!-- PLACAR E PROGRESSO -->
+
+                <section class="placar">
+
+                    <div class="metrica">
+
+                        <span>ACERTOS</span>
+
+                        <strong id="total-acertos">00</strong>
+
+                    </div>
+
+                    <div class="metrica">
+
+                        <span>ERROS</span>
+
+                        <strong id="total-erros">00</strong>
+
+                    </div>
+
+                    <div class="metrica">
+
+                        <span>PRECISÃO</span>
+
+                        <strong id="precisao">0%</strong>
+
+                    </div>
+
+                    <div class="metrica">
+
+                        <span>TEMPO</span>
+
+                        <strong id="tempo-total">00:00</strong>
+
+                    </div>
+
+                    <div class="metrica">
+
+                        <span>PPM</span>
+
+                        <strong id="palavras-por-minuto">000</strong>
+
+                    </div>
+
+
+                    <!-- PROGRESSO DOS DESAFIOS -->
+
+                    <div class="progresso-treinamento">
+
+                        <span class="titulo-progresso">PROGRESSO</span>
+
+                        <div class="indicadores-desafios" id="indicadores-desafios">
+                            <!-- Indicadores criados pelo JavaScript -->
+                        </div>
+
+                        <strong id="contador-progresso">01/10</strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DESAFIO ATUAL -->
+
+                <section class="area-desafio">
+
+                    <p class="titulo-desafio">
+                        Desafio atual:
+                    </p>
+
+                    <h2 id="desafio-atual">ABSTRAÇÃO</h2>
+
+                    <div class="grupo-resposta">
+
+                        <input type="text" id="resposta-usuario" class="campo-resposta"
+                            placeholder="Digite o desafio aqui..." autocomplete="off" spellcheck="false">
+
+                        <button type="button" id="enviar-resposta" class="botao-enviar" aria-label="Enviar resposta">
+                            &gt;
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ENCERRAR TREINAMENTO -->
+
+                <button type="button" id="encerrar-treinamento">
+                    Encerrar treinamento
+                </button>
+
+            </section>
+
+
+            <!-- TELA DE RESULTADOS -->
+
+            <section id="tela-resultados" class="tela-resultados" hidden>
+
+
+                <!-- BOTÃO FECHAR -->
+
+                <button type="button" id="fechar-resultados" class="fechar-resultados" aria-label="Fechar janela">
+                    &times;
+                </button>
+
+
+                <!-- MENSAGEM PRINCIPAL -->
+
+                <h2 id="mensagem-final"></h2>
+
+
+                <!-- MÉTRICAS DO RESULTADO -->
+
+                <div class="metricas-resultados">
+                    <!-- Métricas adicionadas pelo JavaScript -->
+                </div>
+
+
+                <!-- MENSAGEM DE DESEMPENHO -->
+
+                <p id="mensagem-desempenho"></p>
+
+
+                <!-- BOTÃO VOLTAR -->
+
+                <button type="button" id="voltar-inicio">
+                    OK!
+                </button>
+
+            </section>
+
+        </div>
+
+    </dialog>
+
+</body>
+
+</html>

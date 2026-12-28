@@ -18,6 +18,7 @@ public class Rodada {
     private LocalDateTime fim;
     private int caracteresDigitados;
     private final Clock clock;
+    private boolean finalizada;
 
     public Rodada(Dificuldade dificuldade, List<String> desafios) {
         this(dificuldade, desafios, Clock.systemDefaultZone());
@@ -66,15 +67,29 @@ public class Rodada {
         if (isFinalizada()) {
             throw new IllegalStateException("A rodada já foi finalizada.");
         }
+
         indiceAtual++;
 
-        if (isFinalizada()) {
-            fim = LocalDateTime.now(clock);
+        if (indiceAtual >= desafios.size()) {
+            finalizar();
         }
     }
 
+    private void finalizar() {
+        finalizada = true;
+        fim = LocalDateTime.now(clock);
+    }
+
+    public void encerrarAntecipadamente() {
+        if (isFinalizada()) {
+            throw new IllegalStateException("A rodada já foi finalizada.");
+        }
+
+        finalizar();
+    }
+
     public boolean isFinalizada() {
-        return indiceAtual >= desafios.size();
+        return finalizada;
     }
 
     public boolean validarResposta(String resposta) {

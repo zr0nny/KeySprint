@@ -31,3 +31,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Arquivos locais e informações sensíveis ###
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+
+### Logs ###
+*.log
+logs/

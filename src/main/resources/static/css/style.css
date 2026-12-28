@@ -1,0 +1,1195 @@
+/* ==========================================
+   1. CONFIGURAÇÕES GERAIS
+========================================== */
+
+:root {
+    color-scheme: dark;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family: Arial, sans-serif;
+    color: #FFFFFF;
+
+    background:
+        radial-gradient(ellipse at 80% 10%,
+            rgba(253, 112, 104, 0.461) 0%,
+            rgba(130, 78, 78, 0.18) 35%,
+            transparent 70%),
+        #09090B;
+}
+
+/* Bloquear rolagem com janela aberta */
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+
+/* ==========================================
+   2. CABEÇALHO PRINCIPAL
+========================================== */
+
+.cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+}
+
+.logo {
+    color: #fc7770;
+    font-size: 28px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.navegacao {
+    display: flex;
+    gap: 30px;
+}
+
+.navegacao a,
+.navegacao button {
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 15px;
+    font-family: inherit;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    -webkit-text-stroke: 0.35px #09090B;
+
+    transition: color 0.3s;
+}
+
+.navegacao a:hover,
+.navegacao button:hover {
+    color: #09090B;
+}
+
+.navegacao a:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+
+/* ==========================================
+   3. APRESENTAÇÃO
+========================================== */
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 80px 30px;
+    flex: 1;
+}
+
+.apresentacao {
+    max-width: 700px;
+    margin-bottom: 65px;
+}
+
+#inicio {
+    scroll-margin-top: -250px;
+}
+
+.subtitulo {
+    color: #fc7770;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.apresentacao h1 {
+    font-size: clamp(38px, 6vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.descricao {
+    color: #BDBDBD;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   4. CONFIGURAÇÃO DO TREINAMENTO
+========================================== */
+
+.configuracao {
+    max-width: 650px;
+    padding: 35px;
+
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(233, 182, 179, 0.15);
+    border-radius: 16px;
+}
+
+.regra-inicial {
+    color: #fc7770;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.configuracao h2 {
+    margin-bottom: 25px;
+    font-size: 22px;
+}
+
+.opcoes-dificuldade {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.botao-dificuldade {
+    flex: 1;
+    padding: 13px;
+
+    border: 1px solid #555;
+    border-radius: 8px;
+
+    background: #19191C;
+    color: #FFFFFF;
+
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.botao-dificuldade:hover {
+    border-color: #fc7770;
+    color: #fc7770;
+}
+
+.botao-dificuldade.selecionado {
+    background: #fc7770;
+    color: #171719;
+    border-color: #fc7770;
+}
+
+#iniciar-treinamento {
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #fc7770;
+    color: #171719;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+#iniciar-treinamento:hover {
+    background: #D99D99;
+}
+
+
+/* ==========================================
+   5. JANELA DE AJUDA
+========================================== */
+
+.janela-ajuda {
+    width: min(90%, 650px);
+    max-height: 85vh;
+    margin: auto;
+    padding: 0;
+
+    color: #FFFFFF;
+
+    background:
+        radial-gradient(ellipse at 100% 0%,
+            rgba(252, 119, 112, 0.30) 0%,
+            transparent 55%),
+        #09090B;
+
+    border: 1px solid rgba(252, 119, 112, 0.45);
+    border-radius: 16px;
+
+    overflow-y: auto;
+}
+
+.janela-ajuda::backdrop {
+    background: rgba(0, 0, 0, 0.80);
+    backdrop-filter: blur(4px);
+}
+
+.conteudo-ajuda {
+    position: relative;
+    padding: 35px;
+}
+
+.fechar-ajuda {
+    position: absolute;
+    top: 18px;
+    right: 20px;
+
+    background: transparent;
+    border: none;
+
+    color: #FFFFFF;
+    font-size: 26px;
+
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.fechar-ajuda:hover {
+    color: #080808;
+}
+
+/* Conteúdo da janela */
+
+.conteudo-ajuda h2 {
+    color: #fc7770;
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+
+.conteudo-ajuda h3 {
+    color: #FFFFFF;
+    font-size: 18px;
+    margin-top: 25px;
+    margin-bottom: 12px;
+}
+
+.conteudo-ajuda p {
+    color: #BDBDBD;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.nivel-ajuda {
+    padding: 15px;
+    margin-bottom: 12px;
+
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(252, 119, 112, 0.15);
+    border-radius: 10px;
+}
+
+.nivel-ajuda strong {
+    color: #fc7770;
+}
+
+.regra-principal {
+    text-align: left;
+    margin-top: 25px;
+}
+
+.regra-principal h3 {
+    color: #fc7770 !important;
+    font-weight: bold;
+}
+
+/* Dica de teclado */
+
+.dica-teclado {
+    margin-top: 24px;
+    padding: 12px 16px;
+
+    background: linear-gradient(90deg,
+            #29292D,
+            #171719,
+            #09090B);
+
+    border: 1px solid rgba(189, 189, 196, 0.25);
+    border-radius: 8px;
+
+    text-align: center;
+}
+
+.dica-teclado strong {
+    display: block;
+    margin-bottom: 5px;
+
+    color: #BDBDC4;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.dica-teclado p {
+    color: #FFFFFF;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* ==========================================
+   6. JANELA DE TREINAMENTO
+========================================== */
+
+.janela-treinamento {
+    width: min(96vw, 1200px);
+    max-height: calc(100dvh - 8px);
+    margin: auto;
+    padding: 0;
+
+    color: #FFFFFF;
+
+    background:
+        radial-gradient(ellipse at 85% 0%,
+            rgba(252, 119, 112, 0.25) 0%,
+            transparent 55%),
+        linear-gradient(145deg, #171214, #09090B 75%);
+
+    border: 1px solid rgba(252, 119, 112, 0.30);
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+.janela-treinamento::backdrop {
+    background: rgba(0, 0, 0, 0.80);
+    backdrop-filter: blur(5px);
+}
+
+.conteudo-treinamento {
+    padding: 22px 32px 18px;
+}
+
+/* Cabeçalho do treinamento */
+
+.cabecalho-treinamento {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.cabecalho-treinamento span:first-child {
+    color: #fc7770;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.cabecalho-treinamento span:last-child {
+    color: #BDBDC4;
+    font-size: 14px;
+}
+
+
+/* ==========================================
+   7. PLACAR DE DESEMPENHO
+========================================== */
+
+.placar {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    width: 100%;
+    padding: 12px 24px;
+
+    background: rgba(0, 0, 0, 0.40);
+    border: 1px solid rgba(252, 119, 112, 0.65);
+    border-radius: 12px;
+}
+
+.metrica {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.metrica span {
+    color: #BDBDC4;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.metrica strong {
+    position: relative;
+
+    color: #F2F2F2;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   8. PROGRESSO DOS DESAFIOS
+========================================== */
+
+.progresso-treinamento {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    margin-top: 7px;
+    padding-top: 10px;
+
+    border-top: 1px solid rgba(252, 119, 112, 0.65);
+}
+
+.titulo-progresso {
+    width: 90px;
+    flex-shrink: 0;
+
+    color: #BDBDC4;
+    font-size: 12px;
+    font-style: italic;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+.indicadores-desafios {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.indicador-desafio {
+    flex: 1;
+    min-width: 0;
+    height: 12px;
+
+    background: #29292E;
+    border: 1px solid #494950;
+    border-radius: 3px;
+
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.indicador-desafio.atual {
+    border: 2px solid #FFFFFF;
+}
+
+/* Desafio correto */
+
+.indicador-desafio.acerto {
+    background: #36C981;
+    border-color: #36C981;
+}
+
+/* Desafio incorreto */
+
+.indicador-desafio.erro {
+    background: #F06464;
+    border-color: #F06464;
+}
+
+#contador-progresso {
+    width: 55px;
+    flex-shrink: 0;
+
+    color: #FFFFFF;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: bold;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   9. ÁREA DO DESAFIO
+========================================== */
+
+.area-desafio {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 30px 0 24px;
+}
+
+.titulo-desafio {
+    color: #BDBDC4;
+    font-size: 13px;
+    font-style: italic;
+    font-weight: 500;
+
+    margin-bottom: 30px;
+}
+
+#desafio-atual {
+    position: relative;
+    display: inline-block;
+
+    color: #E5E5E5;
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 1.5;
+
+    margin-bottom: 18px;
+
+    text-align: center;
+    max-width: 100%;
+
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Linha verde na palavra correta */
+
+#desafio-atual.linha-acerto::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+
+    width: 100%;
+    height: 2px;
+
+    background: #4ade80;
+
+    transform-origin: left;
+
+    animation: linha-palavra 0.7s ease forwards;
+}
+
+@keyframes linha-palavra {
+    0% {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scaleX(1);
+    }
+}
+
+
+/* ==========================================
+   10. CAMPO DE RESPOSTA
+========================================== */
+
+.grupo-resposta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    width: min(100%, 850px);
+}
+
+.campo-resposta {
+    width: min(100%, 850px);
+    padding: 13px 18px;
+
+    background: #09090B;
+
+    border: 1px solid rgba(252, 119, 112, 0.65);
+    border-radius: 10px;
+
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 15px;
+
+    outline: none;
+    caret-color: #fc7770;
+
+    transition:
+        background 0.3s,
+        border-color 0.3s,
+        box-shadow 0.3s;
+}
+
+.grupo-resposta .campo-resposta {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+}
+
+.campo-resposta::placeholder {
+    color: #F5C5C2;
+}
+
+.campo-resposta:focus {
+    background: #09090B;
+    border-color: #fc7770;
+
+    box-shadow: 0 0 15px rgba(252, 119, 112, 0.15);
+}
+
+/* Botão de envio */
+
+.botao-enviar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+
+    background: #09090B;
+    border: 1px solid #fc7770;
+    border-radius: 50%;
+
+    color: #fc7770;
+    font-size: 23px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.25s;
+}
+
+.botao-enviar:hover {
+    background: #171214;
+    border-color: #FF918B;
+    color: #FF918B;
+    transform: scale(1.06);
+}
+
+.botao-enviar:active {
+    transform: scale(0.94);
+}
+
+
+/* ==========================================
+   11. ENCERRAR TREINAMENTO
+========================================== */
+
+#encerrar-treinamento {
+    display: block;
+    margin: 8px auto 0;
+    padding: 9px 18px;
+
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 8px;
+
+    color: #BDBDC4;
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#encerrar-treinamento:hover {
+    color: #fc7770;
+    border-color: #fc7770;
+}
+
+
+/* ==========================================
+   12. ANIMAÇÃO DE ABERTURA
+========================================== */
+
+@keyframes abrir-treinamento {
+    from {
+        opacity: 0;
+        transform: scale(0.88) translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.janela-treinamento[open] {
+    transform-origin: center bottom;
+    animation: abrir-treinamento 0.45s ease-out;
+}
+
+
+/* ==========================================
+   13. ACESSIBILIDADE
+========================================== */
+
+button:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+
+/* ==========================================
+   14. FEEDBACK DE ACERTOS E ERROS
+========================================== */
+
+/* Número flutuante */
+
+.feedback-ponto {
+    position: absolute;
+
+    left: 50%;
+    top: 50%;
+
+    z-index: 5;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    pointer-events: none;
+
+    animation: flutuar-ponto 0.8s ease-out forwards;
+}
+
+.feedback-correto {
+    color: #4ade80;
+}
+
+.feedback-incorreto {
+    color: #fc7770;
+}
+
+/* Movimento do número */
+
+@keyframes flutuar-ponto {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0);
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(180px, -45px);
+    }
+}
+
+
+/* ==========================================
+   15. DESTAQUE TEMPORÁRIO NO PLACAR
+========================================== */
+
+/* Linha verde nos acertos */
+
+.metrica strong.destaque-acerto::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+
+    width: 100%;
+    height: 2px;
+
+    background: #4ade80;
+
+    transform-origin: left;
+
+    animation: linha-placar 0.7s ease forwards;
+}
+
+/* Linha vermelha nos erros */
+
+.metrica strong.destaque-erro::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -2px;
+
+    width: 100%;
+    height: 2px;
+
+    background: #fc7770;
+
+    transform-origin: left;
+
+    animation: linha-placar 0.7s ease forwards;
+}
+
+/* Animação das linhas do placar */
+
+@keyframes linha-placar {
+    0% {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scaleX(1);
+    }
+}
+
+
+/* ==========================================
+   16. TREMEDEIRA DO DESAFIO
+========================================== */
+
+.tremer {
+    animation: tremida-desafio 0.35s ease;
+}
+
+@keyframes tremida-desafio {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-5px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+
+/* ==========================================
+   17. TELA FINAL — RESULTADOS
+========================================== */
+
+/* Janela de resultados */
+
+.janela-treinamento.janela-resultados {
+    width: min(92vw, 900px);
+    height: min(82dvh, 700px);
+    max-height: calc(100dvh - 24px);
+
+    background: #000000;
+
+    border: 1px solid #fc7770;
+    border-radius: 18px;
+
+    overflow: hidden;
+}
+
+/* Conteúdo da tela final */
+
+.janela-resultados .conteudo-treinamento {
+    height: 100%;
+    padding: 35px 45px;
+}
+
+/* Organização geral */
+
+.tela-resultados {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 100%;
+    min-height: 0;
+}
+
+/* Garantir que a tela escondida continue escondida */
+
+#tela-resultados[hidden] {
+    display: none !important;
+}
+
+/* Botão X */
+
+.fechar-resultados {
+    position: absolute;
+    top: -20px;
+    right: -25px;
+
+    background: transparent;
+    border: none;
+
+    color: #FFFFFF;
+    font-size: 28px;
+
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.fechar-resultados:hover {
+    color: #fc7770;
+}
+
+/* Mensagem principal */
+
+#mensagem-final {
+    display: table;
+    position: relative;
+
+    margin: -8px auto 24px;
+    padding-bottom: 5px;
+
+    font-size: 30px;
+    text-align: center;
+}
+
+/* Resultado concluído */
+
+#mensagem-final.resultado-concluido {
+    color: #36B879;
+}
+
+#mensagem-final.resultado-concluido::after {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% + 14px);
+    height: 2px;
+
+    background-color: #36B879;
+}
+
+/* Resultado incompleto */
+
+#mensagem-final.resultado-incompleto {
+    color: #8F2638;
+}
+
+#mensagem-final.resultado-incompleto::after {
+    content: "";
+    position: absolute;
+
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: calc(100% + 14px);
+    height: 2px;
+
+    background-color: #8F2638;
+}
+
+/* Grade de métricas */
+
+.metricas-resultados {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    align-items: center;
+    justify-items: center;
+
+    width: 100%;
+    gap: 35px 25px;
+
+    padding: 20px 24px;
+
+    border: 1px solid rgba(189, 189, 196, 0.35);
+    border-radius: 12px;
+}
+
+/* Cada métrica */
+
+.metrica-resultado {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    text-align: center;
+}
+
+/* Nome da métrica */
+
+.metrica-resultado span {
+    color: #BDBDC4;
+
+    font-size: 14px;
+    font-style: italic;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+/* Número da métrica */
+
+.metrica-resultado strong {
+    color: #fc7770;
+
+    font-size: 27px;
+    font-style: italic;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Mensagem de desempenho */
+
+#mensagem-desempenho {
+    color: #FFFFFF;
+
+    font-family: Arial, sans-serif;
+    font-size: 17px;
+    font-style: normal;
+    font-weight: normal;
+
+    text-align: center;
+
+    margin-top: 28px;
+}
+
+/* Botão OK */
+
+#voltar-inicio {
+    margin-top: 15px;
+    padding: 9px 22px;
+
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    border-radius: 8px;
+
+    color: #BDBDC4;
+    font-size: 12px;
+    font-family: inherit;
+
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+#voltar-inicio:hover {
+    color: #fc7770;
+    border-color: #fc7770;
+}
+
+
+/* ==========================================
+   18. RESPONSIVIDADE
+========================================== */
+
+@media (max-width: 600px) {
+
+    /* Cabeçalho e página inicial */
+
+    .cabecalho {
+        padding: 25px 6%;
+    }
+
+    .navegacao {
+        gap: 15px;
+    }
+
+    main {
+        padding: 55px 20px;
+    }
+
+    .configuracao {
+        padding: 25px 18px;
+    }
+
+    .opcoes-dificuldade {
+        gap: 8px;
+    }
+
+    /* Janela de ajuda */
+
+    .janela-ajuda {
+        width: 92%;
+        max-height: 90vh;
+    }
+
+    .conteudo-ajuda {
+        padding: 30px 20px;
+    }
+
+    .conteudo-ajuda h2 {
+        font-size: 24px;
+    }
+
+    .conteudo-ajuda h3 {
+        font-size: 17px;
+    }
+
+    .conteudo-ajuda p {
+        font-size: 14px;
+    }
+
+    .fechar-ajuda {
+        top: 12px;
+        right: 15px;
+    }
+
+    /* Janela de resultados */
+
+    .janela-treinamento.janela-resultados {
+        width: 94vw;
+        height: min(88dvh, 700px);
+    }
+
+    .janela-resultados .conteudo-treinamento {
+        padding: 30px 18px;
+    }
+
+    .metricas-resultados {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px 12px;
+    }
+
+    #mensagem-final {
+        font-size: 24px;
+    }
+
+    .metrica-resultado span {
+        font-size: 12px;
+    }
+
+    .metrica-resultado strong {
+        font-size: 23px;
+    }
+
+    #mensagem-desempenho {
+        font-size: 15px;
+    }
+
+}
+
+
+/* RODAPÉ */
+
+.rodape {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    margin: 30px 30px 20px auto;
+
+    color: #FFFFFF;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.6;
+
+    opacity: 0.75;
+    pointer-events: none;
+}

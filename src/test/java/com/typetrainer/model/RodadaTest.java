@@ -191,4 +191,27 @@ class RodadaTest {
 
         assertEquals(30, duracao.toSeconds());
     }
+
+    @Test
+    void deveEncerrarRodadaAntecipadamente() {
+        Rodada rodada = new Rodada(Dificuldade.FACIL, List.of("JAVA", "SPRING", "OBJECT"));
+
+        rodada.validarResposta("JAVA");
+        rodada.avancarDesafio();
+
+        rodada.encerrarAntecipadamente();
+
+        assertTrue(rodada.isFinalizada());
+        assertEquals(1, rodada.getIndiceAtual());
+        assertNotNull(rodada.getFim());
+    }
+
+    @Test
+    void naoDevePermitirEncerrarRodadaJaFinalizada() {
+        Rodada rodada = new Rodada(Dificuldade.FACIL, List.of("JAVA", "SPRING", "OBJECT"));
+
+        rodada.encerrarAntecipadamente();
+
+        assertThrows(IllegalStateException.class, rodada::encerrarAntecipadamente);
+    }
 }

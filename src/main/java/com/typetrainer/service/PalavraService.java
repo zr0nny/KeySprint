@@ -174,6 +174,18 @@ public class PalavraService {
         }
     }
 
+    public void encerrarRodada(UUID id) {
+        Rodada rodada = obterRodada(id);
+
+        synchronized (rodada) {
+            if (rodada.isFinalizada()) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "Esta rodada já foi finalizada.");
+            }
+
+            rodada.encerrarAntecipadamente();
+        }
+    }
+
     public ResultadoRodadaDTO calcularResultado(UUID id) {
         Rodada rodada = obterRodada(id);
 

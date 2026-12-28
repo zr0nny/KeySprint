@@ -38,4 +38,9 @@ public class PalavraController {
     public ResultadoRodadaDTO calcularResultado(@PathVariable UUID id) {
         return palavraService.calcularResultado(id);
     }
+
+    @PostMapping("/rodada/{id}/encerrar")
+    public void encerrarRodada(@PathVariable UUID id) {
+        palavraService.encerrarRodada(id);
+    }
 }

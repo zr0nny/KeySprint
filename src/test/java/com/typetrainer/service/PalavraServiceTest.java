@@ -561,6 +561,20 @@ class PalavraServiceTest {
         }
     }
 
+    @Test
+    void deveEncerrarRodadaAntecipadamente() {
+        RodadaResponseDTO rodada = palavraService.gerarRodada(Dificuldade.FACIL);
 
+        String desafio = palavraService.buscarRodada(rodada.rodadaID()).desafioAtual();
+
+        palavraService.validarResposta(rodada.rodadaID(), desafio);
+
+        palavraService.encerrarRodada(rodada.rodadaID());
+
+        ResultadoRodadaDTO resultado = palavraService.calcularResultado(rodada.rodadaID());
+
+        assertEquals(1, resultado.desafiosConcluidos());
+        assertEquals(1, resultado.acertos());
+    }
 }
 
