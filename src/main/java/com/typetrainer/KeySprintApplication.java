@@ -4,9 +4,9 @@ import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class TypeTrainerApplication {
+public class KeySprintApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(TypeTrainerApplication.class, args);
+		SpringApplication.run(KeySprintApplication.class, args);
 	}
 }

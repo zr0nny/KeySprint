@@ -9,10 +9,10 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.typetrainer</groupId>
-	<artifactId>type-trainer</artifactId>
+	<artifactId>keysprint</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>KeySprint</name>
+	<description>Aplicação web para treinamento de digitação.</description>
 	<url/>
 	<licenses>
 		<license/>
