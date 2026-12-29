@@ -1,14 +1,14 @@
-Acesse o KeySprint.
-
-Experimente a aplicação: https://keysprint-ml64.onrender.com
-
-Não é necessário instalar nada ou criar uma conta. Basta acessar pelo navegador e começar a treinar!
-
 # KeySprint
 
 **Treine sua digitação, aprenda comandos na linguagem de programação Java e alcance sua melhor versão.**
 
 O KeySprint é uma aplicação web de treinamento de digitação desenvolvida com Java e Spring Boot. O projeto permite praticar palavras e comandos relacionados à programação, acompanhar o desempenho e evoluir gradualmente por meio de diferentes níveis de dificuldade.
+
+## Aplicação publicada
+
+**Acesse e experimente:** https://keysprint-ml64.onrender.com
+
+Não é necessário instalar nada ou criar uma conta. Basta acessar pelo navegador e começar a treinar!
 
 ## Funcionalidades
 
@@ -37,13 +37,59 @@ O KeySprint é uma aplicação web de treinamento de digitação desenvolvida co
 - HTML5
 - CSS3
 - JavaScript
+- Docker
 
 ## Objetivo do projeto
 
 O KeySprint nasceu de uma necessidade pessoal: desenvolver minha velocidade e precisão na digitação. Como não encontrei uma ferramenta que atendesse exatamente ao que procurava, decidi criar minha própria aplicação para utilizá-la na prática e evolução contínua da minha digitação.
 
-Além de atender a esse objetivo pessoal, o projeto também faz parte da minha jornada de aprendizado e portfólio, permitindo aplicar conhecimentos de desenvolvimento backend e frontend, orientação a objetos, criação de APIs REST e testes automatizados. 
+Além de atender a esse objetivo pessoal, o projeto também faz parte da minha jornada de aprendizado e portfólio, permitindo aplicar conhecimentos de desenvolvimento backend e frontend, orientação a objetos, criação de APIs REST e testes automatizados.
+
+## Como executar o projeto localmente
+
+### Pré-requisitos
+
+Antes de começar, você precisará ter instalado:
+
+- [Java 21](https://www.oracle.com/java/technologies/downloads/#java21)
+- [Git](https://git-scm.com/downloads)
+
+### Clonando o repositório
+
+Abra o terminal e execute:
+
+```bash
+git clone https://github.com/zr0nny/KeySprint.git
+```
+
+Entre na pasta do projeto:
+
+```bash
+cd KeySprint
+```
+
+### Executando a aplicação
+
+No Windows, execute:
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+No Linux ou macOS, execute:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Após iniciar, acesse pelo navegador:
+
+http://localhost:8080
 
 ---
 
 **Status:** Em desenvolvimento.
+
+Após iniciar, acesse pelo navegador:
+
+http://localhost:8080
