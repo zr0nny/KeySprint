@@ -89,7 +89,3 @@ http://localhost:8080
 ---
 
 **Status:** Em desenvolvimento.
-
-Após iniciar, acesse pelo navegador:
-
-http://localhost:8080
